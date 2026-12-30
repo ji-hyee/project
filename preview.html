@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초록이음 · 책임 입양 미리보기</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {height:100dvh;display:flex;flex-direction:column;background:#edf1ee}
+header {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 24px;padding:12px;background:var(--color-surface);border-bottom:var(--border-divider)}
+h1 {margin:0;font:var(--label)}
+.sizes {background:var(--unknown-bg);padding:4px;border-radius:var(--radius-control);display:flex;gap:4px}
+.sizes button {cursor:pointer;padding:0 16px;height:40px;border-radius:var(--radius-sm);font:var(--label);color:var(--color-text-secondary)}
+.sizes button[aria-pressed=true] {background:var(--color-primary-dark);color:white}
+.viewport {flex:1;min-height:0;overflow:hidden;display:grid;place-items:center}
+.stage {position:relative;box-shadow:0 8px 28px #14362616;background:white}
+iframe {display:block;border:none;position:absolute;inset:0;transform-origin:0 0}
+@media(max-width:620px){h1 {display:none} header{padding:6px} .sizes button{padding:0 10px}}
+</style>
+</head>
+<body>
+<header>
+<h1>초록이음</h1>
+<div class="sizes" role="group" aria-label="미리보기 화면 너비">
+<button data-width="390" aria-pressed="true">모바일 390px</button>
+<button data-width="1280" aria-pressed="false">웹 1280px</button>
+</div>
+</header>
+<div class="viewport">
+<div class="stage"><iframe title="초록이음 책임 입양" src="screens.html?preview"></iframe></div>
+</div>
+<script>
+const viewport = document.querySelector('.viewport');
+const stage = document.querySelector('.stage');
+const screenFrame = document.querySelector('iframe');
+const choices = document.querySelectorAll('[data-width]');
+function fit() {
+  const width = location.hash === '#1280' ? 1280 : 390;
+  const scale = Math.min(1, viewport.clientWidth / width);
+  const height = Math.min(width === 390 ? 844 : 900, Math.floor(viewport.clientHeight / scale));
+  stage.style.width = width * scale + 'px';
+  stage.style.height = height * scale + 'px';
+  screenFrame.width = width;
+  screenFrame.height = height;
+  screenFrame.style.transform = 'scale(' + scale + ')';
+  choices.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.width) === width));
+}
+choices.forEach(button => button.onclick = () => {
+  history.replaceState(null, '', '#' + button.dataset.width);
+  fit();
+});
+window.addEventListener('hashchange', fit);
+new ResizeObserver(fit).observe(viewport);
+fit();
+</script>
+</body>
+</html>

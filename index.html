@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>초록이음 · S01 식물 찾기 디자인 시안</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="search" viewBox="0 0 24 24"><path d="M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 15 2 8.5C2 3 9 1 12 6c3-5 10-3 10 2.5C22 15 12 21 12 21Z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v10q0 1-2 1h-5v-7h-4v7H5q-2 0-2-1Z"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M12 7v10M7 12h10M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 17Q2 15 2 11.5C2 0 22 0 22 11.5 22 18 15 22 8 19.5L3 21Z M8 11.5h.1m4 0h.1m4 0h.1"/></symbol>
+<symbol id="plant" viewBox="0 0 24 24"><path d="M12 14V9Q12 3 21 3Q21 12 12 11Q12 4 3 5Q3 12 12 12M5 14h14l-2 7H7Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 15 4 10a8 8 0 0 1 16 0q0 5-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M3 21l13-13M6 18C0 5 14 6 21 2c0 12-4 20-15 16Z"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 6v8m0 4h.1"/></symbol>
+<symbol id="unknown" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5Q12 13 12 15m0 3h.1"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M2 10l10-8 10 8M5 8v13h14V8M12 20v-4q-5 0-5-5 5 0 5 5 0-6 5-6 0 5-5 6"/></symbol>
+<symbol id="signal" viewBox="0 0 66 14" fill="currentColor">
+<path d="M0 12V9h3v3zm5 0V7h3v5zm5 0V4h3v8zm5 0V2h3v10zM23 5q8-8 16 0l-2 2q-6-6-12 0zm3 3q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2z"/>
+<rect x="44" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="45.5" y="3.5" width="16" height="7" rx="1.5"/><path d="M65 5q2 2 0 4Z"/></symbol>
+<symbol id="sunlight" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></symbol>
+<symbol id="level" viewBox="0 0 24 24"><path d="M3 20h4v-6H3Zm7 0h4V9h-4Zm7 0h4V4h-4Z"/></symbol>
+<symbol id="healthmark" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+</svg>
+<main>
+<section class="concept forest gallery" aria-labelledby="gallery">
+  <h1 id="gallery"><span>01</span>식물 화보</h1>
+  <div class="phone">
+    <header>
+      <div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+      <div class="heading"><h2><span aria-hidden="true">🪴</span> 식물 찾기</h2><button class="link">내 양육 환경<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button></div>
+      <div class="notice"><svg class="icon house" aria-hidden="true"><use href="#house"/></svg><div><strong>내 환경에 맞는 식물을 찾아보세요</strong>등록한 양육 환경을 기준으로 적합성을 안내해요.</div></div>
+      <label class="searchbox"><svg class="icon search" aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="식물 검색" placeholder="찾고 싶은 식물을 검색해 보세요"></label>
+      <div class="filters"><button>지역<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>종류<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>채광<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>난이도<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>건강 상태<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button></div>
+    </header>
+    <div class="content">
+      <div class="section"><h3>분양 식물</h3><span>총 4개</span></div>
+      <div class="grid">
+        <article class="card positive">
+          <div class="photo monstera">
+            <span role="img" aria-label="몬스테라 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="몬스테라 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+            <div class="caption">
+            <h4>몬스테라</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>둔산동</p>
+            </div>
+          </div>
+          <div class="info">
+            <p class="health">건강 상태 · <b>양호</b></p>
+            <div class="match"><svg class="icon ok" aria-hidden="true"><use href="#ok"/></svg>양육 환경 · 적합</div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card positive">
+          <div class="photo stuckyi">
+            <span role="img" aria-label="스투키 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="스투키 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+            <div class="caption">
+            <h4>스투키</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>월평동</p>
+            </div>
+          </div>
+          <div class="info">
+            <p class="health">건강 상태 · <b>양호</b></p>
+            <div class="match"><svg class="icon ok" aria-hidden="true"><use href="#ok"/></svg>양육 환경 · 적합</div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card caution">
+          <div class="photo palm">
+            <span role="img" aria-label="아레카야자 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="아레카야자 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+            <div class="caption">
+            <h4>아레카야자</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>탄방동</p>
+            </div>
+          </div>
+          <div class="info">
+            <p class="health">건강 상태 · <b>관리 필요</b></p>
+            <div class="match"><svg class="icon warn" aria-hidden="true"><use href="#warn"/></svg>양육 환경 · 보완 필요</div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card unknown">
+          <div class="photo rubber">
+            <span role="img" aria-label="고무나무 예시 사진"></span>
+            <span class="badge progress">입양 조율 중</span>
+            <button class="save" aria-label="고무나무 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+            <div class="caption">
+            <h4>고무나무</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>갈마동</p>
+            </div>
+          </div>
+          <div class="info">
+            <p class="health">건강 상태 · <b>미확인</b></p>
+            <div class="match"><svg class="icon unknown" aria-hidden="true"><use href="#unknown"/></svg>양육 환경 · 정보 부족</div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button aria-current="page"><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+  </div>
+</section>
+<section class="concept forest compare" aria-labelledby="compare">
+  <h1 id="compare"><span>02</span>한눈에 비교</h1>
+  <div class="phone">
+    <header>
+      <div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+      <div class="heading"><h2><span aria-hidden="true">🪴</span> 식물 찾기</h2><button class="link">내 양육 환경<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button></div>
+      <label class="searchbox"><svg class="icon search" aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="식물 검색" placeholder="찾고 싶은 식물을 검색해 보세요"></label>
+      <div class="filters"><button><svg class="icon" aria-hidden="true"><use href="#pin"/></svg>지역</button><button><svg class="icon" aria-hidden="true"><use href="#leaf"/></svg>종류</button><button><svg class="icon" aria-hidden="true"><use href="#sunlight"/></svg>채광</button><button><svg class="icon" aria-hidden="true"><use href="#level"/></svg>난이도</button><button><svg class="icon" aria-hidden="true"><use href="#healthmark"/></svg>건강 상태</button></div>
+      <div class="notice"><svg class="icon house" aria-hidden="true"><use href="#house"/></svg><div><strong>내 환경에 맞는 식물을 찾아보세요</strong>등록한 양육 환경을 기준으로 적합성을 안내해요.</div></div>
+    </header>
+    <div class="content">
+      <div class="section"><h3>분양 식물</h3><span>총 4개</span></div>
+      <div class="grid">
+        <article class="card positive">
+          <div class="photo monstera">
+            <span role="img" aria-label="몬스테라 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            
+          </div>
+          <div class="info">
+            <button class="save" aria-label="몬스테라 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+            <h4>몬스테라</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>둔산동</p>
+            <p class="health">건강 상태 · <b>양호</b></p>
+            <div class="match"><svg class="icon ok" aria-hidden="true"><use href="#ok"/></svg>양육 환경 · 적합</div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card positive">
+          <div class="photo stuckyi">
+            <span role="img" aria-label="스투키 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            
+          </div>
+          <div class="info">
+            <button class="save" aria-label="스투키 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+            <h4>스투키</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>월평동</p>
+            <p class="health">건강 상태 · <b>양호</b></p>
+            <div class="match"><svg class="icon ok" aria-hidden="true"><use href="#ok"/></svg>양육 환경 · 적합</div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card caution">
+          <div class="photo palm">
+            <span role="img" aria-label="아레카야자 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            
+          </div>
+          <div class="info">
+            <button class="save" aria-label="아레카야자 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+            <h4>아레카야자</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>탄방동</p>
+            <p class="health">건강 상태 · <b>관리 필요</b></p>
+            <div class="match"><svg class="icon warn" aria-hidden="true"><use href="#warn"/></svg>양육 환경 · 보완 필요</div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card unknown">
+          <div class="photo rubber">
+            <span role="img" aria-label="고무나무 예시 사진"></span>
+            <span class="badge progress">입양 조율 중</span>
+            
+          </div>
+          <div class="info">
+            <button class="save" aria-label="고무나무 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+            <h4>고무나무</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>갈마동</p>
+            <p class="health">건강 상태 · <b>미확인</b></p>
+            <div class="match"><svg class="icon unknown" aria-hidden="true"><use href="#unknown"/></svg>양육 환경 · 정보 부족</div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button aria-current="page"><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+  </div>
+</section>
+<section class="concept forest feature" aria-labelledby="feature">
+  <h1 id="feature"><span>03</span>오늘의 정원</h1>
+  <div class="phone">
+    <header>
+      <div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+      <div class="heading"><h2><span aria-hidden="true">🪴</span> 식물 찾기</h2><button class="link">내 양육 환경<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button></div>
+      <label class="searchbox"><svg class="icon search" aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="식물 검색" placeholder="찾고 싶은 식물을 검색해 보세요"></label>
+    </header>
+    <div class="content">
+      <div class="filters"><button>지역<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>종류<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>채광<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>난이도<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>건강 상태<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button></div>
+      <div class="section">
+        <h3>분양 식물</h3><span>총 4개</span>
+        <ul class="match-legend" aria-label="양육환경 적합도">
+          <li><button type="button" aria-label="적합 게시물 2개">🟢 적합<b>2</b></button></li>
+          <li><button type="button" aria-label="보완필요 게시물 1개">🟠 보완필요<b>1</b></button></li>
+          <li><button type="button" aria-label="정보부족 게시물 1개">🟡 정보부족<b>1</b></button></li>
+        </ul>
+      </div>
+      <div class="grid">
+        <article class="card positive">
+          <div class="photo monstera">
+            <span role="img" aria-label="몬스테라 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="몬스테라 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="info">
+            <h4>몬스테라</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>둔산동</p>
+            <p class="health">건강 상태 · <b>양호</b></p>
+            <div class="match"><span>양육환경 적합:</span> <span role="img" aria-label="적합">🟢</span></div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+      <div class="notice"><svg class="icon house" aria-hidden="true"><use href="#house"/></svg><div><strong>내 환경에 맞는 식물을 찾아보세요</strong>등록한 양육 환경을 기준으로 적합성을 안내해요.</div></div>
+        <article class="card positive">
+          <div class="photo stuckyi">
+            <span role="img" aria-label="스투키 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="스투키 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="info">
+            <h4>스투키</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>월평동</p>
+            <p class="health">건강 상태 · <b>양호</b></p>
+            <div class="match"><span>양육환경 적합:</span> <span role="img" aria-label="적합">🟢</span></div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card caution">
+          <div class="photo palm">
+            <span role="img" aria-label="아레카야자 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="아레카야자 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="info">
+            <h4>아레카야자</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>탄방동</p>
+            <p class="health">건강 상태 · <b>관리 필요</b></p>
+            <div class="match"><span>양육환경 적합:</span> <span role="img" aria-label="보완 필요">🟠</span></div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card unknown">
+          <div class="photo rubber">
+            <span role="img" aria-label="고무나무 예시 사진"></span>
+            <span class="badge progress">입양 조율 중</span>
+            <button class="save" aria-label="고무나무 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="info">
+            <h4>고무나무</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>갈마동</p>
+            <p class="health">건강 상태 · <b>미확인</b></p>
+            <div class="match"><span>양육환경 적합:</span> <span role="img" aria-label="정보부족">🟡</span></div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button aria-current="page"><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+  </div>
+</section>
+</main>
+</body>
+</html>

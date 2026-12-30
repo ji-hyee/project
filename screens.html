@@ -1,0 +1,2060 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>초록이음 · 전체 화면과 상태</title>
+<script>
+if (new URLSearchParams(location.search).has('preview')) document.documentElement.classList.add('preview');
+</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="screens.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<symbol id="search" viewBox="0 0 24 24"><path d="M17 17l5 5 M19 10.5a8.5 8.5 0 1 1-17 0 8.5 8.5 0 1 1 17 0"/></symbol>
+<symbol id="right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+<symbol id="heart" viewBox="0 0 24 24"><path d="M12 21S2 15 2 8.5C2 3 9 1 12 6c3-5 10-3 10 2.5C22 15 12 21 12 21Z"/></symbol>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 10l9-8 9 8v10q0 1-2 1h-5v-7h-4v7H5q-2 0-2-1Z"/></symbol>
+<symbol id="add" viewBox="0 0 24 24"><path d="M12 7v10M7 12h10M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></symbol>
+<symbol id="chat" viewBox="0 0 24 24"><path d="M4 17Q2 15 2 11.5C2 0 22 0 22 11.5 22 18 15 22 8 19.5L3 21Z M8 11.5h.1m4 0h.1m4 0h.1"/></symbol>
+<symbol id="plant" viewBox="0 0 24 24"><path d="M12 14V9Q12 3 21 3Q21 12 12 11Q12 4 3 5Q3 12 12 12M5 14h14l-2 7H7Z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 22S4 15 4 10a8 8 0 0 1 16 0q0 5-8 12ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></symbol>
+<symbol id="leaf" viewBox="0 0 24 24"><path d="M3 21l13-13M6 18C0 5 14 6 21 2c0 12-4 20-15 16Z"/></symbol>
+<symbol id="ok" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="warn" viewBox="0 0 24 24"><path d="M12 6v8m0 4h.1"/></symbol>
+<symbol id="unknown" viewBox="0 0 24 24"><path d="M8 8a4 4 0 1 1 6 3.5Q12 13 12 15m0 3h.1"/></symbol>
+<symbol id="house" viewBox="0 0 24 24"><path d="M2 10l10-8 10 8M5 8v13h14V8M12 20v-4q-5 0-5-5 5 0 5 5 0-6 5-6 0 5-5 6"/></symbol>
+<symbol id="signal" viewBox="0 0 66 14" fill="currentColor">
+<path d="M0 12V9h3v3zm5 0V7h3v5zm5 0V4h3v8zm5 0V2h3v10zM23 5q8-8 16 0l-2 2q-6-6-12 0zm3 3q5-5 10 0l-2 2q-3-3-6 0zm3 3q2-2 4 0l-2 2z"/>
+<rect x="44" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor"/><rect x="45.5" y="3.5" width="16" height="7" rx="1.5"/><path d="M65 5q2 2 0 4Z"/></symbol>
+<symbol id="sunlight" viewBox="0 0 24 24"><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0"/></symbol>
+<symbol id="level" viewBox="0 0 24 24"><path d="M3 20h4v-6H3Zm7 0h4V9h-4Zm7 0h4V4h-4Z"/></symbol>
+<symbol id="healthmark" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+<symbol id="camera" viewBox="0 0 24 24"><path d="M2 8q0-2 2-2h3l2-3h6l2 3h3q2 0 2 2v11q0 2-2 2H4q-2 0-2-2ZM16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0"/></symbol>
+</svg>
+
+<main class="journey">
+<div class="intro">
+<div class="brand"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>초록이음</div>
+<h1>식물 찾기부터 입양 후 관리까지</h1>
+<p>10개 화면 · 44개 모바일 프레임</p>
+</div>
+<section class="stage"><div class="stage-title"><span>01 · 입양자</span><h2>식물 탐색과 양육 환경</h2><p>S01 → S02 → S01 또는 S03</p></div>
+<div class="frames">
+<article class="concept forest feature" id="S01">
+<div class="frame-title"><b>S01</b><h3>식물 찾기</h3></div>
+<div class="frame-meta">기본 상태 · 오늘의 정원</div>
+<div class="phone">
+    <header>
+      <div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+      <div class="heading"><h2><span aria-hidden="true">🪴</span> 식물 찾기</h2><button class="link">내 양육 환경<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button></div>
+      <label class="searchbox"><svg class="icon search" aria-hidden="true"><use href="#search"/></svg><input type="search" aria-label="식물 검색" placeholder="찾고 싶은 식물을 검색해 보세요"></label>
+    </header>
+    <div class="content">
+      <div class="filters"><button>지역<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>종류<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>채광<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>난이도<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button><button>건강 상태<svg class="icon down" aria-hidden="true"><use href="#down"/></svg></button></div>
+      <div class="section">
+        <h3>분양 식물</h3><span>총 4개</span>
+        <ul class="match-legend" aria-label="양육환경 적합도">
+          <li><button type="button" aria-label="적합 게시물 2개">🟢 적합<b>2</b></button></li>
+          <li><button type="button" aria-label="보완필요 게시물 1개">🟠 보완필요<b>1</b></button></li>
+          <li><button type="button" aria-label="정보부족 게시물 1개">🟡 정보부족<b>1</b></button></li>
+        </ul>
+      </div>
+      <div class="grid">
+        <article class="card positive">
+          <div class="photo monstera">
+            <span role="img" aria-label="몬스테라 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="몬스테라 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="info">
+            <h4>몬스테라</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>둔산동</p>
+            <p class="health">건강 상태 · <b>양호</b></p>
+            <div class="match"><span>양육환경 적합:</span> <span role="img" aria-label="적합">🟢</span></div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+      <div class="notice"><svg class="icon house" aria-hidden="true"><use href="#house"/></svg><div><strong>내 환경에 맞는 식물을 찾아보세요</strong>등록한 양육 환경을 기준으로 적합성을 안내해요.</div></div>
+        <article class="card positive">
+          <div class="photo stuckyi">
+            <span role="img" aria-label="스투키 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="스투키 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="info">
+            <h4>스투키</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>월평동</p>
+            <p class="health">건강 상태 · <b>양호</b></p>
+            <div class="match"><span>양육환경 적합:</span> <span role="img" aria-label="적합">🟢</span></div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card caution">
+          <div class="photo palm">
+            <span role="img" aria-label="아레카야자 예시 사진"></span>
+            <span class="badge">분양 가능</span>
+            <button class="save" aria-label="아레카야자 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="info">
+            <h4>아레카야자</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>탄방동</p>
+            <p class="health">건강 상태 · <b>관리 필요</b></p>
+            <div class="match"><span>양육환경 적합:</span> <span role="img" aria-label="보완 필요">🟠</span></div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+        <article class="card unknown">
+          <div class="photo rubber">
+            <span role="img" aria-label="고무나무 예시 사진"></span>
+            <span class="badge progress">입양 조율 중</span>
+            <button class="save" aria-label="고무나무 관심 저장"><svg class="icon heart" aria-hidden="true"><use href="#heart"/></svg></button>
+          </div>
+          <div class="info">
+            <h4>고무나무</h4>
+            <p class="area"><svg class="icon pin" aria-hidden="true"><use href="#pin"/></svg>갈마동</p>
+            <p class="health">건강 상태 · <b>미확인</b></p>
+            <div class="match"><span>양육환경 적합:</span> <span role="img" aria-label="정보부족">🟡</span></div>
+            <button class="cta">상세 보기<svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+          </div>
+        </article>
+      </div>
+    </div>
+    <nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button aria-current="page"><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+  </div>
+<div class="note">내 양육 환경 → S02 · 상세 보기 → S03 · 분양하기 → S06</div>
+</article>
+<article class="concept forest flow" id="S02-01">
+<div class="frame-title"><b>S02</b><h3>내 양육 환경</h3></div>
+<div class="frame-meta">상태 01 · 신규 등록</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>내 양육 환경</h2>
+</header>
+<div class="notice"><svg class="icon house" aria-hidden="true"><use href="#house"/></svg><div><strong>식물이 지낼 환경을 알려주세요</strong>등록한 환경으로 식물과의 적합성을 안내해요.</div></div>
+<label class="field">채광<input placeholder="채광" value="">
+</label>
+<label class="field">온도<input placeholder="온도" value="">
+</label>
+<label class="field">습도<input placeholder="습도" value="">
+</label>
+<label class="field">관리 가능 시간<input placeholder="관리 가능 시간" value="">
+</label>
+<label class="field">양육 경험<input placeholder="양육 경험" value="">
+</label>
+</div>
+<div class="actions">
+<button type="button" class="cta">환경 저장</button>
+</div>
+</section>
+<div class="note">전환 · 저장 성공 → 진입한 S01 또는 S03으로 복귀하고 적합성 갱신. 필수값·입력 선택지는 결정 필요. 입력값은 예시.</div>
+</article>
+<article class="concept forest flow" id="S02-02">
+<div class="frame-title"><b>S02</b><h3>내 양육 환경</h3></div>
+<div class="frame-meta">상태 02 · 기존 환경 수정</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>내 양육 환경</h2>
+</header>
+<div class="notice"><svg class="icon house" aria-hidden="true"><use href="#house"/></svg><div><strong>식물이 지낼 환경을 알려주세요</strong>등록한 환경으로 식물과의 적합성을 안내해요.</div></div>
+<label class="field">채광<input placeholder="채광" value="창가의 간접광">
+</label>
+<label class="field">온도<input placeholder="온도" value="실내 온도 기록">
+</label>
+<label class="field">습도<input placeholder="습도" value="실내 습도 기록">
+</label>
+<label class="field">관리 가능 시간<input placeholder="관리 가능 시간" value="매일 상태 확인 가능">
+</label>
+<label class="field">양육 경험<input placeholder="양육 경험" value="식물 양육 경험 있음">
+</label>
+</div>
+<div class="actions">
+<button type="button" class="cta">환경 저장</button>
+</div>
+</section>
+<div class="note">전환 · 저장 성공 → 진입한 S01 또는 S03으로 복귀하고 적합성 갱신. 필수값·입력 선택지는 결정 필요. 입력값은 예시.</div>
+</article>
+<article class="concept forest flow" id="S02-03">
+<div class="frame-title"><b>S02</b><h3>내 양육 환경</h3></div>
+<div class="frame-meta">상태 03 · 입력 확인 필요</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>내 양육 환경</h2>
+</header>
+<div class="notice"><svg class="icon house" aria-hidden="true"><use href="#house"/></svg><div><strong>식물이 지낼 환경을 알려주세요</strong>등록한 환경으로 식물과의 적합성을 안내해요.</div></div>
+<label class="field">채광<input placeholder="채광" value="">
+</label>
+<label class="field">온도<input placeholder="온도" value="">
+</label>
+<label class="field">습도<input placeholder="습도" value="">
+</label>
+<label class="field">관리 가능 시간<input placeholder="관리 가능 시간" value="">
+</label>
+<label class="field">양육 경험<input placeholder="양육 경험" value="">
+</label>
+<div class="feedback" data-tone="error">
+<strong>입력 내용을 확인해 주세요</strong>양육 환경을 입력한 뒤 다시 저장해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">다시 저장</button>
+</div>
+</section>
+<div class="note">전환 · 저장 성공 → 진입한 S01 또는 S03으로 복귀하고 적합성 갱신. 필수값·입력 선택지는 결정 필요. 입력값은 예시.</div>
+</article>
+<article class="concept forest flow" id="S02-04">
+<div class="frame-title"><b>S02</b><h3>내 양육 환경</h3></div>
+<div class="frame-meta">상태 04 · 저장 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>내 양육 환경</h2>
+</header>
+<div class="notice"><svg class="icon house" aria-hidden="true"><use href="#house"/></svg><div><strong>식물이 지낼 환경을 알려주세요</strong>등록한 환경으로 식물과의 적합성을 안내해요.</div></div>
+<label class="field">채광<input placeholder="채광" value="창가의 간접광">
+</label>
+<label class="field">온도<input placeholder="온도" value="실내 온도 기록">
+</label>
+<label class="field">습도<input placeholder="습도" value="실내 습도 기록">
+</label>
+<label class="field">관리 가능 시간<input placeholder="관리 가능 시간" value="매일 상태 확인 가능">
+</label>
+<label class="field">양육 경험<input placeholder="양육 경험" value="식물 양육 경험 있음">
+</label>
+<div class="feedback" data-tone="error">
+<strong>환경을 저장하지 못했어요</strong>입력한 내용을 확인하고 다시 시도해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">다시 저장</button>
+</div>
+</section>
+<div class="note">전환 · 저장 성공 → 진입한 S01 또는 S03으로 복귀하고 적합성 갱신. 필수값·입력 선택지는 결정 필요. 입력값은 예시.</div>
+</article>
+</div></section>
+<section class="stage"><div class="stage-title"><span>02 · 입양자</span><h2>식물 상세와 적합성 확인</h2><p>S01 → S03 → S04</p></div>
+<div class="frames">
+<article class="concept forest flow" id="S03-01">
+<div class="frame-title"><b>S03</b><h3>식물 상세</h3></div>
+<div class="frame-meta">상태 01 · 적합 · 신청 가능</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 상세</h2>
+</header>
+<div class="photo tall-photo monstera"><span role="img" aria-label="몬스테라 예시 사진"></span></div>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel" data-tone="positive">
+<h3>양육 환경 · 적합 <span class="match-mark" aria-hidden="true">🟢</span></h3>
+<p class="body-copy">등록한 환경과 식물의 생육 조건을 비교해요.</p>
+<div class="pair">
+<span>채광 / 관리 가능 시간</span>
+<span>적합</span>
+</div>
+<button type="button" class="secondary">내 양육 환경</button>
+</section>
+<section class="panel">
+<h3>식물 정보</h3>
+<div class="pair">
+<span>종류 / 양육 기간</span>
+<span>관엽 식물 / 1년 (예시)</span>
+</div>
+<div class="pair">
+<span>분양 사유</span>
+<span>이사 (예시)</span>
+</div>
+<div class="pair">
+<span>건강 기록</span>
+<span>분양자 · 2026.12.22 (예시)</span>
+</div>
+<div class="pair">
+<span>병충해 정보</span>
+<span>미확인</span>
+</div>
+<p class="body-copy">분양자의 건강 기록이며 전문가 진단이 아니에요.</p>
+</section>
+<section class="panel">
+<h3>생육 조건 · 관리 이력 · 인계 조건</h3>
+<p class="body-copy">생육 조건: 분양자가 작성한 정보 표시</p>
+<p class="body-copy">관리 이력: 최근 관리 내용 표시</p>
+<p class="body-copy">인계 조건: 분양자가 작성한 조건 표시</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta">입양 신청</button>
+</div>
+</section>
+<div class="note">전환 · 신청 가능 → S04, 환경 등록·수정 → S02. 조율 중·환경 미등록 시 신청 허용 정책은 미정이며, 이 프레임은 상태 표시만 제안. 생육·매칭 내용은 구조 예시.</div>
+</article>
+<article class="concept forest flow" id="S03-02">
+<div class="frame-title"><b>S03</b><h3>식물 상세</h3></div>
+<div class="frame-meta">상태 02 · 보완 필요</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 상세</h2>
+</header>
+<div class="photo tall-photo monstera"><span role="img" aria-label="몬스테라 예시 사진"></span></div>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel" data-tone="caution">
+<h3>양육 환경 · 보완 필요 <span class="match-mark" aria-hidden="true">🟠</span></h3>
+<p class="body-copy">등록한 환경과 식물의 생육 조건을 비교해요.</p>
+<p class="body-copy">채광 조건을 확인하고 보완 방법을 살펴보세요.</p>
+<button type="button" class="secondary">내 양육 환경</button>
+</section>
+<section class="panel">
+<h3>식물 정보</h3>
+<div class="pair">
+<span>종류 / 양육 기간</span>
+<span>관엽 식물 / 1년 (예시)</span>
+</div>
+<div class="pair">
+<span>분양 사유</span>
+<span>이사 (예시)</span>
+</div>
+<div class="pair">
+<span>건강 기록</span>
+<span>분양자 · 2026.12.22 (예시)</span>
+</div>
+<div class="pair">
+<span>병충해 정보</span>
+<span>미확인</span>
+</div>
+<p class="body-copy">분양자의 건강 기록이며 전문가 진단이 아니에요.</p>
+</section>
+<section class="panel">
+<h3>생육 조건 · 관리 이력 · 인계 조건</h3>
+<p class="body-copy">생육 조건: 분양자가 작성한 정보 표시</p>
+<p class="body-copy">관리 이력: 최근 관리 내용 표시</p>
+<p class="body-copy">인계 조건: 분양자가 작성한 조건 표시</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta">입양 신청</button>
+</div>
+</section>
+<div class="note">전환 · 신청 가능 → S04, 환경 등록·수정 → S02. 조율 중·환경 미등록 시 신청 허용 정책은 미정이며, 이 프레임은 상태 표시만 제안. 생육·매칭 내용은 구조 예시.</div>
+</article>
+<article class="concept forest flow" id="S03-03">
+<div class="frame-title"><b>S03</b><h3>식물 상세</h3></div>
+<div class="frame-meta">상태 03 · 환경 미등록 · 정보 부족</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 상세</h2>
+</header>
+<div class="photo tall-photo monstera"><span role="img" aria-label="몬스테라 예시 사진"></span></div>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel" data-tone="unknown">
+<h3>양육 환경 · 정보 부족 <span class="match-mark" aria-hidden="true">🟡</span></h3>
+<p class="body-copy">등록한 환경과 식물의 생육 조건을 비교해요.</p>
+<p class="body-copy">환경을 등록하면 적합성을 확인할 수 있어요.</p>
+<button type="button" class="secondary">내 양육 환경</button>
+</section>
+<section class="panel">
+<h3>식물 정보</h3>
+<div class="pair">
+<span>종류 / 양육 기간</span>
+<span>관엽 식물 / 1년 (예시)</span>
+</div>
+<div class="pair">
+<span>분양 사유</span>
+<span>이사 (예시)</span>
+</div>
+<div class="pair">
+<span>건강 기록</span>
+<span>분양자 · 2026.12.22 (예시)</span>
+</div>
+<div class="pair">
+<span>병충해 정보</span>
+<span>미확인</span>
+</div>
+<p class="body-copy">분양자의 건강 기록이며 전문가 진단이 아니에요.</p>
+</section>
+<section class="panel">
+<h3>생육 조건 · 관리 이력 · 인계 조건</h3>
+<p class="body-copy">생육 조건: 분양자가 작성한 정보 표시</p>
+<p class="body-copy">관리 이력: 최근 관리 내용 표시</p>
+<p class="body-copy">인계 조건: 분양자가 작성한 조건 표시</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta">양육 환경 등록</button>
+</div>
+</section>
+<div class="note">전환 · 신청 가능 → S04, 환경 등록·수정 → S02. 조율 중·환경 미등록 시 신청 허용 정책은 미정이며, 이 프레임은 상태 표시만 제안. 생육·매칭 내용은 구조 예시.</div>
+</article>
+<article class="concept forest flow" id="S03-04">
+<div class="frame-title"><b>S03</b><h3>식물 상세</h3></div>
+<div class="frame-meta">상태 04 · 입양 조율 중</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 상세</h2>
+</header>
+<div class="photo tall-photo monstera"><span role="img" aria-label="몬스테라 예시 사진"></span></div>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="progress">입양 조율 중</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel" data-tone="unknown">
+<h3>양육 환경 · 정보 부족 <span class="match-mark" aria-hidden="true">🟡</span></h3>
+<p class="body-copy">등록한 환경과 식물의 생육 조건을 비교해요.</p>
+<p class="body-copy">환경을 등록하면 적합성을 확인할 수 있어요.</p>
+<button type="button" class="secondary">내 양육 환경</button>
+</section>
+<section class="panel">
+<h3>식물 정보</h3>
+<div class="pair">
+<span>종류 / 양육 기간</span>
+<span>관엽 식물 / 1년 (예시)</span>
+</div>
+<div class="pair">
+<span>분양 사유</span>
+<span>이사 (예시)</span>
+</div>
+<div class="pair">
+<span>건강 기록</span>
+<span>분양자 · 2026.12.22 (예시)</span>
+</div>
+<div class="pair">
+<span>병충해 정보</span>
+<span>미확인</span>
+</div>
+<p class="body-copy">분양자의 건강 기록이며 전문가 진단이 아니에요.</p>
+</section>
+<section class="panel">
+<h3>생육 조건 · 관리 이력 · 인계 조건</h3>
+<p class="body-copy">생육 조건: 분양자가 작성한 정보 표시</p>
+<p class="body-copy">관리 이력: 최근 관리 내용 표시</p>
+<p class="body-copy">인계 조건: 분양자가 작성한 조건 표시</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta" disabled>입양 조율 중</button>
+</div>
+</section>
+<div class="note">전환 · 신청 가능 → S04, 환경 등록·수정 → S02. 조율 중·환경 미등록 시 신청 허용 정책은 미정이며, 이 프레임은 상태 표시만 제안. 생육·매칭 내용은 구조 예시.</div>
+</article>
+<article class="concept forest flow" id="S03-05">
+<div class="frame-title"><b>S03</b><h3>식물 상세</h3></div>
+<div class="frame-meta">상태 05 · 분양 완료</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 상세</h2>
+</header>
+<div class="photo tall-photo monstera"><span role="img" aria-label="몬스테라 예시 사진"></span></div>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="closed">분양 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel" data-tone="positive">
+<h3>양육 환경 · 적합 <span class="match-mark" aria-hidden="true">🟢</span></h3>
+<p class="body-copy">등록한 환경과 식물의 생육 조건을 비교해요.</p>
+<div class="pair">
+<span>채광 / 관리 가능 시간</span>
+<span>적합</span>
+</div>
+<button type="button" class="secondary">내 양육 환경</button>
+</section>
+<section class="panel">
+<h3>식물 정보</h3>
+<div class="pair">
+<span>종류 / 양육 기간</span>
+<span>관엽 식물 / 1년 (예시)</span>
+</div>
+<div class="pair">
+<span>분양 사유</span>
+<span>이사 (예시)</span>
+</div>
+<div class="pair">
+<span>건강 기록</span>
+<span>분양자 · 2026.12.22 (예시)</span>
+</div>
+<div class="pair">
+<span>병충해 정보</span>
+<span>미확인</span>
+</div>
+<p class="body-copy">분양자의 건강 기록이며 전문가 진단이 아니에요.</p>
+</section>
+<section class="panel">
+<h3>생육 조건 · 관리 이력 · 인계 조건</h3>
+<p class="body-copy">생육 조건: 분양자가 작성한 정보 표시</p>
+<p class="body-copy">관리 이력: 최근 관리 내용 표시</p>
+<p class="body-copy">인계 조건: 분양자가 작성한 조건 표시</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta" disabled>분양 완료 · 신청 불가</button>
+</div>
+</section>
+<div class="note">전환 · 신청 가능 → S04, 환경 등록·수정 → S02. 조율 중·환경 미등록 시 신청 허용 정책은 미정이며, 이 프레임은 상태 표시만 제안. 생육·매칭 내용은 구조 예시.</div>
+</article>
+<article class="concept forest flow" id="S03-06">
+<div class="frame-title"><b>S03</b><h3>식물 상세</h3></div>
+<div class="frame-meta">상태 06 · 조회 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 상세</h2>
+</header>
+<div class="feedback" data-tone="error">
+<strong>식물 정보를 불러오지 못했어요</strong>잠시 후 다시 시도해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">다시 시도</button>
+</div>
+</section>
+<div class="note">설계 메모 · 정적 상태 예시입니다. 버튼의 실제 처리는 구현하지 않습니다.</div>
+</article>
+<article class="concept forest flow" id="S03-07">
+<div class="frame-title"><b>S03</b><h3>식물 상세</h3></div>
+<div class="frame-meta">상태 07 · 내가 등록한 식물 · 등록 완료</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 상세</h2>
+</header>
+<div class="feedback" data-tone="positive" role="status">
+<strong>식물이 등록됐어요</strong>등록한 정보를 수정하거나 신청자를 확인할 수 있어요.</div>
+<div class="photo tall-photo monstera"><span role="img" aria-label="몬스테라 예시 사진"></span></div>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>식물 정보</h3>
+<div class="pair">
+<span>종류 / 양육 기간</span>
+<span>관엽 식물 / 1년 (예시)</span>
+</div>
+<div class="pair">
+<span>분양 사유</span>
+<span>이사 (예시)</span>
+</div>
+<div class="pair">
+<span>건강 기록</span>
+<span>분양자 · 2026.12.22 (예시)</span>
+</div>
+<div class="pair">
+<span>병충해 정보</span>
+<span>미확인</span>
+</div>
+<p class="body-copy">분양자의 건강 기록이며 전문가 진단이 아니에요.</p>
+</section>
+<section class="panel">
+<h3>생육 조건 · 관리 이력 · 인계 조건</h3>
+<p class="body-copy">생육 조건: 분양자가 작성한 정보 표시</p>
+<p class="body-copy">관리 이력: 최근 관리 내용 표시</p>
+<p class="body-copy">인계 조건: 분양자가 작성한 조건 표시</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="secondary">정보 수정</button>
+<button type="button" class="cta">신청자 관리</button>
+</div>
+</section>
+<div class="note">전환 · S06 등록 성공 → S03 내가 등록한 식물. 정보 수정 → S06 등록 정보 수정 / 신청자 관리 → S07 해당 식물의 신청자 관리. 등록 완료 안내는 등록 직후 표시하는 피드백이며, 재방문 시에는 표시하지 않음. 버튼은 정적 와이어프레임 표현.</div>
+</article>
+</div></section>
+<section class="stage"><div class="stage-title"><span>03 · 입양자</span><h2>입양 신청</h2><p>조건 확인 → 이유·관리 계획 작성 → 제출</p></div>
+<div class="frames">
+<article class="concept forest flow" id="S04-01">
+<div class="frame-title"><b>S04</b><h3>입양 신청</h3></div>
+<div class="frame-meta">상태 01 · 신청 작성</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>입양 신청</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>양육 조건 확인</h3>
+<p class="body-copy">식물 상세에서 확인한 생육 조건과 인계 조건</p>
+<label class="check">
+<input type="checkbox">양육 조건을 확인했어요</label>
+</section>
+<label class="field">입양 이유<textarea placeholder="입양 이유">
+</textarea>
+</label>
+<label class="field">관리 계획<textarea placeholder="관리 계획">
+</textarea>
+</label>
+</div>
+<div class="actions">
+<button type="button" class="cta">입양 신청 보내기</button>
+</div>
+</section>
+<div class="note">전환 · 제출 성공 → S05 검토 중. 분양 완료로 바뀌면 제출 중단 후 S03 확인. 실제 제출·중복 신청 정책은 미구현.</div>
+</article>
+<article class="concept forest flow" id="S04-02">
+<div class="frame-title"><b>S04</b><h3>입양 신청</h3></div>
+<div class="frame-meta">상태 02 · 필수 입력 누락</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>입양 신청</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>양육 조건 확인</h3>
+<p class="body-copy">식물 상세에서 확인한 생육 조건과 인계 조건</p>
+<label class="check">
+<input type="checkbox">양육 조건을 확인했어요</label>
+</section>
+<label class="field">입양 이유<textarea placeholder="입양 이유">이 식물을 돌보고 싶은 이유를 작성해요.</textarea>
+</label>
+<label class="field">관리 계획<textarea placeholder="관리 계획">
+</textarea>
+</label>
+<div class="feedback" data-tone="error">
+<strong>관리 계획을 작성해 주세요</strong>식물을 어떻게 돌볼지 알려주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">입양 신청 보내기</button>
+</div>
+</section>
+<div class="note">전환 · 제출 성공 → S05 검토 중. 분양 완료로 바뀌면 제출 중단 후 S03 확인. 실제 제출·중복 신청 정책은 미구현.</div>
+</article>
+<article class="concept forest flow" id="S04-03">
+<div class="frame-title"><b>S04</b><h3>입양 신청</h3></div>
+<div class="frame-meta">상태 03 · 제출 중</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>입양 신청</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>양육 조건 확인</h3>
+<p class="body-copy">식물 상세에서 확인한 생육 조건과 인계 조건</p>
+<label class="check">
+<input type="checkbox" checked>양육 조건을 확인했어요</label>
+</section>
+<label class="field">입양 이유<textarea placeholder="입양 이유">이 식물을 돌보고 싶은 이유를 작성해요.</textarea>
+</label>
+<label class="field">관리 계획<textarea placeholder="관리 계획">매일 잎과 흙의 상태를 살피고, 인계받은 관리 정보를 참고해 돌볼게요.</textarea>
+</label>
+<div class="feedback" data-tone="progress">
+<strong>신청을 보내고 있어요</strong>처리 결과를 기다려 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta" disabled>제출 중</button>
+</div>
+</section>
+<div class="note">전환 · 제출 성공 → S05 검토 중. 분양 완료로 바뀌면 제출 중단 후 S03 확인. 실제 제출·중복 신청 정책은 미구현.</div>
+</article>
+<article class="concept forest flow" id="S04-04">
+<div class="frame-title"><b>S04</b><h3>입양 신청</h3></div>
+<div class="frame-meta">상태 04 · 제출 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>입양 신청</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>양육 조건 확인</h3>
+<p class="body-copy">식물 상세에서 확인한 생육 조건과 인계 조건</p>
+<label class="check">
+<input type="checkbox" checked>양육 조건을 확인했어요</label>
+</section>
+<label class="field">입양 이유<textarea placeholder="입양 이유">이 식물을 돌보고 싶은 이유를 작성해요.</textarea>
+</label>
+<label class="field">관리 계획<textarea placeholder="관리 계획">매일 잎과 흙의 상태를 살피고, 인계받은 관리 정보를 참고해 돌볼게요.</textarea>
+</label>
+<div class="feedback" data-tone="error">
+<strong>신청을 보내지 못했어요</strong>입력 내용을 확인하고 다시 시도해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">입양 신청 보내기</button>
+</div>
+</section>
+<div class="note">전환 · 제출 성공 → S05 검토 중. 분양 완료로 바뀌면 제출 중단 후 S03 확인. 실제 제출·중복 신청 정책은 미구현.</div>
+</article>
+<article class="concept forest flow" id="S04-05">
+<div class="frame-title"><b>S04</b><h3>입양 신청</h3></div>
+<div class="frame-meta">상태 05 · 분양 상태 변경</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>입양 신청</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="closed">분양 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>양육 조건 확인</h3>
+<p class="body-copy">식물 상세에서 확인한 생육 조건과 인계 조건</p>
+<label class="check">
+<input type="checkbox" checked>양육 조건을 확인했어요</label>
+</section>
+<label class="field">입양 이유<textarea placeholder="입양 이유">이 식물을 돌보고 싶은 이유를 작성해요.</textarea>
+</label>
+<label class="field">관리 계획<textarea placeholder="관리 계획">매일 잎과 흙의 상태를 살피고, 인계받은 관리 정보를 참고해 돌볼게요.</textarea>
+</label>
+<div class="feedback" data-tone="closed">
+<strong>이미 분양이 완료된 식물이에요</strong>현재 상태를 확인해 주세요. 신규 신청은 할 수 없어요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">식물 상세 확인</button>
+</div>
+</section>
+<div class="note">전환 · 제출 성공 → S05 검토 중. 분양 완료로 바뀌면 제출 중단 후 S03 확인. 실제 제출·중복 신청 정책은 미구현.</div>
+</article>
+</div></section>
+<section class="stage"><div class="stage-title"><span>04 · 입양자</span><h2>신청 결과 확인</h2><p>S05 검토 중 → 선정 시 S08 / 미선정·취소 시 탐색</p></div>
+<div class="frames">
+<article class="concept forest flow" id="S05-01">
+<div class="frame-title"><b>S05</b><h3>신청 내역</h3></div>
+<div class="frame-meta">상태 01 · 검토 중</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청 내역</h2>
+</header>
+<section class="panel application">
+<h3><label class="check"><input type="checkbox" aria-label="몬스테라 신청 취소 선택"><span>몬스테라</span></label></h3>
+<span class="tag" data-tone="progress">검토 중</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+<p class="body-copy">분양 상태 · <span class="listing-status">분양 가능</span></p>
+<p class="body-copy result">신청이 접수됐어요. 분양자가 신청 내용을 확인하고 있어요.</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta" disabled>선택한 신청 취소 (0)</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">검토 중 또는 선정된 신청을 선택한 뒤 확인을 거쳐 취소할 수 있어요.</div>
+</article>
+<article class="concept forest flow" id="S05-02">
+<div class="frame-title"><b>S05</b><h3>신청 내역</h3></div>
+<div class="frame-meta">상태 02 · 선정</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청 내역</h2>
+</header>
+<section class="panel application">
+<h3><label class="check"><input type="checkbox" aria-label="몬스테라 신청 취소 선택"><span>몬스테라</span></label></h3>
+<span class="tag" data-tone="positive">선정</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+<p class="body-copy">분양 상태 · <span class="listing-status">분양 가능</span></p>
+<p class="body-copy result">보호자로 선정됐어요. 채팅에서 인계 일정을 조율해 주세요.</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="secondary">채팅으로 이동</button>
+<button type="button" class="cta" disabled>선택한 신청 취소 (0)</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">검토 중 또는 선정된 신청을 선택한 뒤 확인을 거쳐 취소할 수 있어요.</div>
+</article>
+<article class="concept forest flow" id="S05-03">
+<div class="frame-title"><b>S05</b><h3>신청 내역</h3></div>
+<div class="frame-meta">상태 03 · 미선정</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청 내역</h2>
+</header>
+<section class="panel application">
+<h3><span>몬스테라</span></h3>
+<span class="tag" data-tone="closed">미선정</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+<p class="body-copy">분양 상태 · <span class="listing-status">분양 가능</span></p>
+<p class="body-copy result">이번 입양의 보호자로 선정되지 않았어요.</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta">식물 찾기</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">검토 중 또는 선정된 신청을 선택한 뒤 확인을 거쳐 취소할 수 있어요.</div>
+</article>
+<article class="concept forest flow" id="S05-04">
+<div class="frame-title"><b>S05</b><h3>신청 내역</h3></div>
+<div class="frame-meta">상태 04 · 취소</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청 내역</h2>
+</header>
+<section class="panel application">
+<h3><span>몬스테라</span></h3>
+<span class="tag" data-tone="closed">취소</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+<p class="body-copy">분양 상태 · <span class="listing-status">분양 가능</span></p>
+<p class="body-copy result">신청이 취소됐어요.</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta">식물 찾기</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">검토 중 또는 선정된 신청을 선택한 뒤 확인을 거쳐 취소할 수 있어요.</div>
+</article>
+<article class="concept forest flow" id="S05-05">
+<div class="frame-title"><b>S05</b><h3>신청 내역</h3></div>
+<div class="frame-meta">상태 05 · 취소 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청 내역</h2>
+</header>
+<section class="panel application">
+<h3><label class="check"><input type="checkbox" aria-label="몬스테라 신청 취소 선택"><span>몬스테라</span></label></h3>
+<span class="tag" data-tone="progress">검토 중</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+<p class="body-copy">분양 상태 · <span class="listing-status">분양 가능</span></p>
+<p class="body-copy result" data-tone="error">신청을 취소하지 못했어요. 현재 상태를 확인하고 다시 시도해 주세요.</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta" disabled>선택한 신청 취소 (0)</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">검토 중 또는 선정된 신청을 선택한 뒤 확인을 거쳐 취소할 수 있어요.</div>
+</article>
+<article class="concept forest flow" id="S05-06">
+<div class="frame-title"><b>S05</b><h3>신청 내역</h3></div>
+<div class="frame-meta">상태 06 · 내역 없음</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청 내역</h2>
+</header>
+<div class="empty"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>
+<strong>아직 신청한 식물이 없어요</strong>식물의 상태와 양육 조건을 확인하고 신청해 보세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">식물 찾기</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">설계 메모 · 정적 상태 예시입니다. 버튼의 실제 처리는 구현하지 않습니다.</div>
+</article>
+</div></section>
+<section class="stage"><div class="stage-title"><span>05 · 분양자</span><h2>식물 등록과 수정</h2><p>S01 분양하기 → S06 → S03 등록한 식물 상세</p></div>
+<div class="frames">
+<article class="concept forest flow" id="S06-01">
+<div class="frame-title"><b>S06</b><h3>식물 등록·수정</h3></div>
+<div class="frame-meta">상태 01 · 신규 등록</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 등록·수정</h2>
+</header>
+<div class="photo tall-photo placeholder"><svg class="icon camera" aria-hidden="true"><use href="#camera"/></svg></div>
+<p class="body-copy">식물 사진 자리</p>
+<label class="field">식물명<input placeholder="식물명" value="">
+</label>
+<label class="field">종류<input placeholder="종류" value="">
+</label>
+<label class="field">지역<input placeholder="지역" value="">
+</label>
+<label class="field">양육 기간<input placeholder="양육 기간" value="">
+</label>
+<label class="field">건강 상태 · 병충해 정보<input placeholder="건강 상태 · 병충해 정보" value="">
+</label>
+<label class="field">분양 사유<textarea placeholder="분양 사유">
+</textarea>
+</label>
+<label class="field">생육 조건<textarea placeholder="생육 조건">
+</textarea>
+</label>
+<label class="field">관리 이력<textarea placeholder="관리 이력">
+</textarea>
+</label>
+<label class="field">인계 조건<textarea placeholder="인계 조건">
+</textarea>
+</label>
+<p class="body-copy">건강 정보에는 기록 주체와 날짜가 함께 표시돼요. 미입력 정보는 미확인으로 구분해요.</p>
+</div>
+<div class="actions">
+<button type="button" class="cta">식물 등록</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button aria-current="page"><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 저장 성공 → 등록한 식물의 S03. 필수 항목과 수정 가능 범위는 결정 필요. 긴 입력 화면은 콘텐츠 높이만큼 확장.</div>
+</article>
+<article class="concept forest flow" id="S06-02">
+<div class="frame-title"><b>S06</b><h3>식물 등록·수정</h3></div>
+<div class="frame-meta">상태 02 · 등록 정보 수정</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 등록·수정</h2>
+</header>
+<div class="photo tall-photo monstera"><span role="img" aria-label="몬스테라 예시 사진"></span></div>
+<p class="body-copy">식물 사진 자리</p>
+<label class="field">식물명<input placeholder="식물명" value="몬스테라">
+</label>
+<label class="field">종류<input placeholder="종류" value="">
+</label>
+<label class="field">지역<input placeholder="지역" value="">
+</label>
+<label class="field">양육 기간<input placeholder="양육 기간" value="">
+</label>
+<label class="field">건강 상태 · 병충해 정보<input placeholder="건강 상태 · 병충해 정보" value="">
+</label>
+<label class="field">분양 사유<textarea placeholder="분양 사유">
+</textarea>
+</label>
+<label class="field">생육 조건<textarea placeholder="생육 조건">
+</textarea>
+</label>
+<label class="field">관리 이력<textarea placeholder="관리 이력">
+</textarea>
+</label>
+<label class="field">인계 조건<textarea placeholder="인계 조건">
+</textarea>
+</label>
+<p class="body-copy">건강 정보에는 기록 주체와 날짜가 함께 표시돼요. 미입력 정보는 미확인으로 구분해요.</p>
+</div>
+<div class="actions">
+<button type="button" class="cta">수정 저장</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button aria-current="page"><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 저장 성공 → 등록한 식물의 S03. 필수 항목과 수정 가능 범위는 결정 필요. 긴 입력 화면은 콘텐츠 높이만큼 확장.</div>
+</article>
+<article class="concept forest flow" id="S06-03">
+<div class="frame-title"><b>S06</b><h3>식물 등록·수정</h3></div>
+<div class="frame-meta">상태 03 · 입력 확인 필요</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 등록·수정</h2>
+</header>
+<div class="photo tall-photo placeholder"><svg class="icon camera" aria-hidden="true"><use href="#camera"/></svg></div>
+<p class="body-copy">식물 사진 자리</p>
+<label class="field">식물명<input placeholder="식물명" value="">
+</label>
+<label class="field">종류<input placeholder="종류" value="">
+</label>
+<label class="field">지역<input placeholder="지역" value="">
+</label>
+<label class="field">양육 기간<input placeholder="양육 기간" value="">
+</label>
+<label class="field">건강 상태 · 병충해 정보<input placeholder="건강 상태 · 병충해 정보" value="">
+</label>
+<label class="field">분양 사유<textarea placeholder="분양 사유">
+</textarea>
+</label>
+<label class="field">생육 조건<textarea placeholder="생육 조건">
+</textarea>
+</label>
+<label class="field">관리 이력<textarea placeholder="관리 이력">
+</textarea>
+</label>
+<label class="field">인계 조건<textarea placeholder="인계 조건">
+</textarea>
+</label>
+<p class="body-copy">건강 정보에는 기록 주체와 날짜가 함께 표시돼요. 미입력 정보는 미확인으로 구분해요.</p>
+<div class="feedback" data-tone="error">
+<strong>입력 내용을 확인해 주세요</strong>식물 정보를 작성한 뒤 다시 등록해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">식물 등록</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button aria-current="page"><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 저장 성공 → 등록한 식물의 S03. 필수 항목과 수정 가능 범위는 결정 필요. 긴 입력 화면은 콘텐츠 높이만큼 확장.</div>
+</article>
+<article class="concept forest flow" id="S06-04">
+<div class="frame-title"><b>S06</b><h3>식물 등록·수정</h3></div>
+<div class="frame-meta">상태 04 · 저장 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 등록·수정</h2>
+</header>
+<div class="photo tall-photo placeholder"><svg class="icon camera" aria-hidden="true"><use href="#camera"/></svg></div>
+<p class="body-copy">식물 사진 자리</p>
+<label class="field">식물명<input placeholder="식물명" value="">
+</label>
+<label class="field">종류<input placeholder="종류" value="">
+</label>
+<label class="field">지역<input placeholder="지역" value="">
+</label>
+<label class="field">양육 기간<input placeholder="양육 기간" value="">
+</label>
+<label class="field">건강 상태 · 병충해 정보<input placeholder="건강 상태 · 병충해 정보" value="">
+</label>
+<label class="field">분양 사유<textarea placeholder="분양 사유">
+</textarea>
+</label>
+<label class="field">생육 조건<textarea placeholder="생육 조건">
+</textarea>
+</label>
+<label class="field">관리 이력<textarea placeholder="관리 이력">
+</textarea>
+</label>
+<label class="field">인계 조건<textarea placeholder="인계 조건">
+</textarea>
+</label>
+<p class="body-copy">건강 정보에는 기록 주체와 날짜가 함께 표시돼요. 미입력 정보는 미확인으로 구분해요.</p>
+<div class="feedback" data-tone="error">
+<strong>식물 정보를 저장하지 못했어요</strong>작성 내용을 확인하고 다시 시도해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">식물 등록</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button aria-current="page"><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 저장 성공 → 등록한 식물의 S03. 필수 항목과 수정 가능 범위는 결정 필요. 긴 입력 화면은 콘텐츠 높이만큼 확장.</div>
+</article>
+</div></section>
+<section class="stage"><div class="stage-title"><span>06 · 분양자</span><h2>신청자 비교와 선정</h2><p>S09 등록 식물 관리 → S07 → S08</p></div>
+<div class="frames">
+<article class="concept forest flow" id="S07-01">
+<div class="frame-title"><b>S07</b><h3>신청자 관리</h3></div>
+<div class="frame-meta">상태 01 · 신청 대기</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청자 관리</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<div class="empty"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>
+<strong>아직 신청자가 없어요</strong>신청이 접수되면 이곳에서 확인할 수 있어요.</div>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 선정 성공 후 채팅 → S08. 다른 신청자의 미선정 시점과 식물 상태 변경 시점은 결정 필요. 비교 정보는 예시.</div>
+</article>
+<article class="concept forest flow" id="S07-02">
+<div class="frame-title"><b>S07</b><h3>신청자 관리</h3></div>
+<div class="frame-meta">상태 02 · 신청자 비교</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청자 관리</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>신청자 A</h3>
+<label class="check">
+<input type="radio" name="S07-02-applicant" checked>이 신청자 선택</label>
+<p class="body-copy">양육 환경 · 채광 / 온도 / 습도 / 관리 가능 시간 / 경험</p>
+<p class="body-copy">입양 이유 · 신청자가 작성한 이유</p>
+<p class="body-copy">관리 계획 · 신청자가 작성한 돌봄 계획</p>
+</section>
+<section class="panel">
+<h3>신청자 B</h3>
+<label class="check">
+<input type="radio" name="S07-02-applicant">이 신청자 선택</label>
+<p class="body-copy">양육 환경 · 채광 / 온도 / 습도 / 관리 가능 시간 / 경험</p>
+<p class="body-copy">입양 이유 · 신청자가 작성한 이유</p>
+<p class="body-copy">관리 계획 · 신청자가 작성한 돌봄 계획</p>
+</section>
+</div>
+<div class="actions">
+<button type="button" class="cta">선택한 신청자 선정</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 선정 성공 후 채팅 → S08. 다른 신청자의 미선정 시점과 식물 상태 변경 시점은 결정 필요. 비교 정보는 예시.</div>
+</article>
+<article class="concept forest flow" id="S07-03">
+<div class="frame-title"><b>S07</b><h3>신청자 관리</h3></div>
+<div class="frame-meta">상태 03 · 선정 완료</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청자 관리</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel" data-tone="positive">
+<h3>신청자 A · 선정</h3>
+<p class="body-copy">양육 환경 · 채광 / 온도 / 습도 / 관리 가능 시간 / 경험</p>
+<p class="body-copy">입양 이유 · 신청자가 작성한 이유</p>
+<p class="body-copy">관리 계획 · 신청자가 작성한 돌봄 계획</p>
+</section>
+<section class="panel">
+<h3>신청자 B</h3>
+<p class="body-copy">양육 환경 · 채광 / 온도 / 습도 / 관리 가능 시간 / 경험</p>
+<p class="body-copy">입양 이유 · 신청자가 작성한 이유</p>
+<p class="body-copy">관리 계획 · 신청자가 작성한 돌봄 계획</p>
+</section>
+<div class="feedback" data-tone="positive">
+<strong>신청자 A를 선정했어요</strong>채팅에서 인계 일정을 조율해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">채팅으로 이동</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 선정 성공 후 채팅 → S08. 다른 신청자의 미선정 시점과 식물 상태 변경 시점은 결정 필요. 비교 정보는 예시.</div>
+</article>
+<article class="concept forest flow" id="S07-04">
+<div class="frame-title"><b>S07</b><h3>신청자 관리</h3></div>
+<div class="frame-meta">상태 04 · 신청자 상태 변경</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청자 관리</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel" data-tone="closed">
+<h3>신청자 A · 취소</h3>
+<p class="body-copy">양육 환경 · 채광 / 온도 / 습도 / 관리 가능 시간 / 경험</p>
+<p class="body-copy">입양 이유 · 신청자가 작성한 이유</p>
+<p class="body-copy">관리 계획 · 신청자가 작성한 돌봄 계획</p>
+</section>
+<section class="panel">
+<h3>신청자 B</h3>
+<p class="body-copy">양육 환경 · 채광 / 온도 / 습도 / 관리 가능 시간 / 경험</p>
+<p class="body-copy">입양 이유 · 신청자가 작성한 이유</p>
+<p class="body-copy">관리 계획 · 신청자가 작성한 돌봄 계획</p>
+</section>
+<div class="feedback" data-tone="closed">
+<strong>신청자 A가 신청을 취소했어요</strong>현재 신청 목록을 확인하고 보호자를 선정해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">신청 목록 다시 확인</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 선정 성공 후 채팅 → S08. 다른 신청자의 미선정 시점과 식물 상태 변경 시점은 결정 필요. 비교 정보는 예시.</div>
+</article>
+<article class="concept forest flow" id="S07-05">
+<div class="frame-title"><b>S07</b><h3>신청자 관리</h3></div>
+<div class="frame-meta">상태 05 · 선정 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>신청자 관리</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">분양 가능</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>신청자 A</h3>
+<label class="check">
+<input type="radio" name="S07-05-applicant" checked>이 신청자 선택</label>
+<p class="body-copy">양육 환경 · 채광 / 온도 / 습도 / 관리 가능 시간 / 경험</p>
+<p class="body-copy">입양 이유 · 신청자가 작성한 이유</p>
+<p class="body-copy">관리 계획 · 신청자가 작성한 돌봄 계획</p>
+</section>
+<section class="panel">
+<h3>신청자 B</h3>
+<label class="check">
+<input type="radio" name="S07-05-applicant">이 신청자 선택</label>
+<p class="body-copy">양육 환경 · 채광 / 온도 / 습도 / 관리 가능 시간 / 경험</p>
+<p class="body-copy">입양 이유 · 신청자가 작성한 이유</p>
+<p class="body-copy">관리 계획 · 신청자가 작성한 돌봄 계획</p>
+</section>
+<div class="feedback" data-tone="error">
+<strong>선정을 완료하지 못했어요</strong>현재 신청 상태를 확인하고 다시 시도해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">다시 시도</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 선정 성공 후 채팅 → S08. 다른 신청자의 미선정 시점과 식물 상태 변경 시점은 결정 필요. 비교 정보는 예시.</div>
+</article>
+</div></section>
+<section class="stage"><div class="stage-title"><span>07 · 공통</span><h2>채팅과 인계</h2><p>입양자 S05 / 분양자 S07 → S08 → S09</p></div>
+<div class="frames">
+<article class="concept forest flow" id="S08-01">
+<div class="frame-title"><b>S08</b><h3>채팅·인계 조율</h3></div>
+<div class="frame-meta">상태 01 · 인계 조율 중</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>채팅·인계 조율</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="progress">입양 조율 중</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계 일정 · 조건</h3>
+<p class="body-copy">일정: 대화로 조율 중</p>
+<p class="body-copy">인계 조건: 등록한 조건 확인</p>
+</section>
+<div class="bubble">안녕하세요. 식물 인계 일정을 함께 정해요.</div>
+<div class="bubble mine">가능한 시간과 관리 정보를 확인할게요.</div>
+<section class="panel">
+<h3>관리 정보 인계</h3>
+<p class="body-copy">이전 보호자의 관리 이력과 생육 조건을 함께 확인해요.</p>
+</section>
+<label class="field">메시지 입력<input placeholder="메시지 입력" value="">
+</label>
+<button type="button" class="secondary">보내기</button>
+</div>
+<div class="actions">
+<button type="button" class="cta">인계 완료 처리</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button aria-current="page"><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 완료 후 S09 → S10. 완료 권한·확인 방식 및 취소 처리 진입점은 미정. 완료 버튼은 위치만 제안하며 양측 확인을 가정하지 않음.</div>
+</article>
+<article class="concept forest flow" id="S08-02">
+<div class="frame-title"><b>S08</b><h3>채팅·인계 조율</h3></div>
+<div class="frame-meta">상태 02 · 인계 완료</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>채팅·인계 조율</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="closed">분양 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계 일정 · 조건</h3>
+<p class="body-copy">일정: 합의한 일정에 인계 완료</p>
+<p class="body-copy">인계 조건: 등록한 조건 확인</p>
+</section>
+<div class="bubble">안녕하세요. 식물 인계 일정을 함께 정해요.</div>
+<div class="bubble mine">가능한 시간과 관리 정보를 확인할게요.</div>
+<section class="panel">
+<h3>관리 정보 인계</h3>
+<p class="body-copy">이전 보호자의 관리 이력과 생육 조건을 전달했어요.</p>
+</section>
+<div class="feedback" data-tone="positive">
+<strong>인계가 완료됐어요</strong>입양자는 나의 식물에서 관리 정보를 확인할 수 있어요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">나의 식물</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button aria-current="page"><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 완료 후 S09 → S10. 완료 권한·확인 방식 및 취소 처리 진입점은 미정. 완료 버튼은 위치만 제안하며 양측 확인을 가정하지 않음.</div>
+</article>
+<article class="concept forest flow" id="S08-03">
+<div class="frame-title"><b>S08</b><h3>채팅·인계 조율</h3></div>
+<div class="frame-meta">상태 03 · 인계 취소 · 분양자</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>채팅·인계 조율</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="progress">입양 조율 중</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계 일정 · 조건</h3>
+<p class="body-copy">일정: 대화로 조율 중</p>
+<p class="body-copy">인계 조건: 등록한 조건 확인</p>
+</section>
+<div class="bubble">안녕하세요. 식물 인계 일정을 함께 정해요.</div>
+<div class="bubble mine">가능한 시간과 관리 정보를 확인할게요.</div>
+<section class="panel">
+<h3>관리 정보 인계</h3>
+<p class="body-copy">이전 보호자의 관리 이력과 생육 조건을 함께 확인해요.</p>
+</section>
+<div class="feedback" data-tone="closed">
+<strong>인계가 취소됐어요</strong>다시 분양할 준비가 되면 분양 가능 상태로 변경해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">분양 가능으로 변경</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button aria-current="page"><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 완료 후 S09 → S10. 완료 권한·확인 방식 및 취소 처리 진입점은 미정. 완료 버튼은 위치만 제안하며 양측 확인을 가정하지 않음.</div>
+</article>
+<article class="concept forest flow" id="S08-04">
+<div class="frame-title"><b>S08</b><h3>채팅·인계 조율</h3></div>
+<div class="frame-meta">상태 04 · 처리 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>채팅·인계 조율</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="progress">입양 조율 중</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계 일정 · 조건</h3>
+<p class="body-copy">일정: 대화로 조율 중</p>
+<p class="body-copy">인계 조건: 등록한 조건 확인</p>
+</section>
+<div class="bubble">안녕하세요. 식물 인계 일정을 함께 정해요.</div>
+<div class="bubble mine">가능한 시간과 관리 정보를 확인할게요.</div>
+<section class="panel">
+<h3>관리 정보 인계</h3>
+<p class="body-copy">이전 보호자의 관리 이력과 생육 조건을 함께 확인해요.</p>
+</section>
+<div class="feedback" data-tone="error">
+<strong>처리를 완료하지 못했어요</strong>현재 진행 상태를 확인하고 다시 시도해 주세요.</div>
+</div>
+<div class="actions">
+<button type="button" class="cta">다시 시도</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button aria-current="page"><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 완료 후 S09 → S10. 완료 권한·확인 방식 및 취소 처리 진입점은 미정. 완료 버튼은 위치만 제안하며 양측 확인을 가정하지 않음.</div>
+</article>
+</div></section>
+<section class="stage"><div class="stage-title"><span>08 · 입양자</span><h2>관리할 식물 확인</h2><p>S08 인계 완료 → S09 → S10</p></div>
+<div class="frames">
+<article class="concept forest flow" id="S09-01">
+<div class="frame-title"><b>S09</b><h3>나의 식물</h3></div>
+<div class="frame-meta">상태 01 · 입양한 식물 있음</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>나의 식물</h2>
+</header>
+<section class="panel">
+<h3>진행 내역</h3>
+<button type="button" class="secondary">신청 내역</button>
+<button type="button" class="secondary">등록 식물 · 신청자 관리</button>
+</section>
+<h3 class="small-title">입양한 식물</h3>
+<div class="photo tall-photo monstera"><span role="img" aria-label="몬스테라 예시 사진"></span></div>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">인계 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<button type="button" class="cta">관리 정보 확인</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 신청 내역 → S05 / 신청자 관리 → S07 / 관리 정보 → S10. 진행 내역의 메뉴 배치는 앞선 User Flow 제안 기준.</div>
+</article>
+<article class="concept forest flow" id="S09-02">
+<div class="frame-title"><b>S09</b><h3>나의 식물</h3></div>
+<div class="frame-meta">상태 02 · 입양한 식물 없음</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>나의 식물</h2>
+</header>
+<section class="panel">
+<h3>진행 내역</h3>
+<button type="button" class="secondary">신청 내역</button>
+<button type="button" class="secondary">등록 식물 · 신청자 관리</button>
+</section>
+<h3 class="small-title">입양한 식물</h3>
+<div class="empty"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>
+<strong>아직 입양한 식물이 없어요</strong>인계가 완료되면 이곳에서 관리할 수 있어요.</div>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 신청 내역 → S05 / 신청자 관리 → S07 / 관리 정보 → S10. 진행 내역의 메뉴 배치는 앞선 User Flow 제안 기준.</div>
+</article>
+<article class="concept forest flow" id="S09-03">
+<div class="frame-title"><b>S09</b><h3>나의 식물</h3></div>
+<div class="frame-meta">상태 03 · 조회 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>나의 식물</h2>
+</header>
+<section class="panel">
+<h3>진행 내역</h3>
+<button type="button" class="secondary">신청 내역</button>
+<button type="button" class="secondary">등록 식물 · 신청자 관리</button>
+</section>
+<h3 class="small-title">입양한 식물</h3>
+<div class="feedback" data-tone="error">
+<strong>식물 목록을 불러오지 못했어요</strong>잠시 후 다시 시도해 주세요.</div>
+<button type="button" class="secondary">다시 시도</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">전환 · 신청 내역 → S05 / 신청자 관리 → S07 / 관리 정보 → S10. 진행 내역의 메뉴 배치는 앞선 User Flow 제안 기준.</div>
+</article>
+</div></section>
+<section class="stage"><div class="stage-title"><span>09 · 입양자</span><h2>식물 관리와 안부 공유</h2><p>관리 정보 확인 → 건강·성장 기록 저장 → 선택적으로 공유</p></div>
+<div class="frames">
+<article class="concept forest flow" id="S10-01">
+<div class="frame-title"><b>S10</b><h3>식물 관리 상세</h3></div>
+<div class="frame-meta">상태 01 · 관리 예정 · 확인 필요</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 관리 상세</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">인계 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계받은 관리 정보</h3>
+<p class="body-copy">이전 보호자의 관리 이력</p>
+<p class="body-copy">식물의 생육 조건과 관리 가이드</p>
+</section>
+<section class="panel">
+<h3>관리 체크리스트</h3>
+<label class="check">
+<input type="checkbox">식물 상태 확인 · 관리 예정</label>
+<label class="check">
+<input type="checkbox">잎과 흙의 상태 확인 · 확인 필요</label>
+</section>
+<label class="field">건강 상태<textarea placeholder="건강 상태">관찰한 건강 상태 기록</textarea>
+</label>
+<label class="field">성장 기록<textarea placeholder="성장 기록">새 잎과 변화 기록</textarea>
+</label>
+<p class="body-copy">안부 공유는 선택이에요. 기록 저장과 공유는 별도로 진행돼요.</p>
+</div>
+<div class="actions">
+<button type="button" class="cta">기록 저장</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">설계 메모 · 관리 항목은 구조 예시이며 일률적인 물주기 일정은 없음. 공유 정보 범위·수신 위치 및 30일 상태 확인 운영은 결정 필요.</div>
+</article>
+<article class="concept forest flow" id="S10-02">
+<div class="frame-title"><b>S10</b><h3>식물 관리 상세</h3></div>
+<div class="frame-meta">상태 02 · 관리 완료 · 기록 저장</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 관리 상세</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">인계 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계받은 관리 정보</h3>
+<p class="body-copy">이전 보호자의 관리 이력</p>
+<p class="body-copy">식물의 생육 조건과 관리 가이드</p>
+</section>
+<section class="panel">
+<h3>관리 체크리스트</h3>
+<label class="check">
+<input type="checkbox" checked>식물 상태 확인 · 완료</label>
+<label class="check">
+<input type="checkbox" checked>잎과 흙의 상태 확인 · 완료</label>
+</section>
+<label class="field">건강 상태<textarea placeholder="건강 상태">관찰한 건강 상태 기록</textarea>
+</label>
+<label class="field">성장 기록<textarea placeholder="성장 기록">새 잎과 변화 기록</textarea>
+</label>
+<div class="feedback" data-tone="positive">
+<strong>기록을 저장했어요</strong>이전 보호자에게는 아직 공유하지 않았어요.</div>
+<p class="body-copy">안부 공유는 선택이에요. 기록 저장과 공유는 별도로 진행돼요.</p>
+</div>
+<div class="actions">
+<button type="button" class="secondary">이전 보호자에게 안부 공유</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">설계 메모 · 관리 항목은 구조 예시이며 일률적인 물주기 일정은 없음. 공유 정보 범위·수신 위치 및 30일 상태 확인 운영은 결정 필요.</div>
+</article>
+<article class="concept forest flow" id="S10-03">
+<div class="frame-title"><b>S10</b><h3>식물 관리 상세</h3></div>
+<div class="frame-meta">상태 03 · 기록 저장 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 관리 상세</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">인계 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계받은 관리 정보</h3>
+<p class="body-copy">이전 보호자의 관리 이력</p>
+<p class="body-copy">식물의 생육 조건과 관리 가이드</p>
+</section>
+<section class="panel">
+<h3>관리 체크리스트</h3>
+<label class="check">
+<input type="checkbox">식물 상태 확인 · 관리 예정</label>
+<label class="check">
+<input type="checkbox">잎과 흙의 상태 확인 · 확인 필요</label>
+</section>
+<label class="field">건강 상태<textarea placeholder="건강 상태">관찰한 건강 상태 기록</textarea>
+</label>
+<label class="field">성장 기록<textarea placeholder="성장 기록">새 잎과 변화 기록</textarea>
+</label>
+<div class="feedback" data-tone="error">
+<strong>기록을 저장하지 못했어요</strong>내용을 확인하고 다시 저장해 주세요.</div>
+<p class="body-copy">안부 공유는 선택이에요. 기록 저장과 공유는 별도로 진행돼요.</p>
+</div>
+<div class="actions">
+<button type="button" class="cta">다시 저장</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">설계 메모 · 관리 항목은 구조 예시이며 일률적인 물주기 일정은 없음. 공유 정보 범위·수신 위치 및 30일 상태 확인 운영은 결정 필요.</div>
+</article>
+<article class="concept forest flow" id="S10-04">
+<div class="frame-title"><b>S10</b><h3>식물 관리 상세</h3></div>
+<div class="frame-meta">상태 04 · 안부 공유 완료</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 관리 상세</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">인계 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계받은 관리 정보</h3>
+<p class="body-copy">이전 보호자의 관리 이력</p>
+<p class="body-copy">식물의 생육 조건과 관리 가이드</p>
+</section>
+<section class="panel">
+<h3>관리 체크리스트</h3>
+<label class="check">
+<input type="checkbox" checked>식물 상태 확인 · 완료</label>
+<label class="check">
+<input type="checkbox" checked>잎과 흙의 상태 확인 · 완료</label>
+</section>
+<label class="field">건강 상태<textarea placeholder="건강 상태">관찰한 건강 상태 기록</textarea>
+</label>
+<label class="field">성장 기록<textarea placeholder="성장 기록">새 잎과 변화 기록</textarea>
+</label>
+<div class="feedback" data-tone="positive">
+<strong>안부를 공유했어요</strong>선택한 기록을 이전 보호자에게 공유했어요.</div>
+<p class="body-copy">안부 공유는 선택이에요. 기록 저장과 공유는 별도로 진행돼요.</p>
+</div>
+<div class="actions">
+<button type="button" class="secondary">나의 식물</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">설계 메모 · 관리 항목은 구조 예시이며 일률적인 물주기 일정은 없음. 공유 정보 범위·수신 위치 및 30일 상태 확인 운영은 결정 필요.</div>
+</article>
+<article class="concept forest flow" id="S10-05">
+<div class="frame-title"><b>S10</b><h3>식물 관리 상세</h3></div>
+<div class="frame-meta">상태 05 · 안부 공유 실패</div>
+<section class="phone">
+<div class="content">
+<div class="status">9:41<svg aria-hidden="true" width="66" height="14"><use href="#signal"/></svg></div>
+<header class="heading">
+<button class="back" type="button" aria-label="뒤로"><svg class="icon right" aria-hidden="true"><use href="#right"/></svg></button>
+<h2>식물 관리 상세</h2>
+</header>
+<section class="panel">
+<h3>몬스테라</h3>
+<span class="tag" data-tone="positive">인계 완료</span>
+<p class="body-copy">둔산동 · <span class="plant-health" data-tone="positive">건강 상태 <b>양호</b></span></p>
+</section>
+<section class="panel">
+<h3>인계받은 관리 정보</h3>
+<p class="body-copy">이전 보호자의 관리 이력</p>
+<p class="body-copy">식물의 생육 조건과 관리 가이드</p>
+</section>
+<section class="panel">
+<h3>관리 체크리스트</h3>
+<label class="check">
+<input type="checkbox" checked>식물 상태 확인 · 완료</label>
+<label class="check">
+<input type="checkbox" checked>잎과 흙의 상태 확인 · 완료</label>
+</section>
+<label class="field">건강 상태<textarea placeholder="건강 상태">관찰한 건강 상태 기록</textarea>
+</label>
+<label class="field">성장 기록<textarea placeholder="성장 기록">새 잎과 변화 기록</textarea>
+</label>
+<div class="feedback" data-tone="error">
+<strong>안부를 공유하지 못했어요</strong>기록은 저장되어 있어요. 공유를 다시 시도할 수 있어요.</div>
+<p class="body-copy">안부 공유는 선택이에요. 기록 저장과 공유는 별도로 진행돼요.</p>
+</div>
+<div class="actions">
+<button type="button" class="secondary">공유 다시 시도</button>
+</div>
+<nav aria-label="하단 메뉴"><button><svg class="icon home" aria-hidden="true"><use href="#home"/></svg>홈</button><button><svg class="icon search" aria-hidden="true"><use href="#search"/></svg>탐색</button><button><svg class="icon add" aria-hidden="true"><use href="#add"/></svg>분양하기</button><button><svg class="icon chat" aria-hidden="true"><use href="#chat"/></svg>채팅</button><button aria-current="page"><svg class="icon plant" aria-hidden="true"><use href="#plant"/></svg>나의 식물</button></nav>
+</section>
+<div class="note">설계 메모 · 관리 항목은 구조 예시이며 일률적인 물주기 일정은 없음. 공유 정보 범위·수신 위치 및 30일 상태 확인 운영은 결정 필요.</div>
+</article>
+</div></section>
+<aside id="decisions" class="decision-list">
+<h2>추가 결정이 필요한 사항</h2>
+<ul>
+<li>양육 환경·식물 등록의 필수값, 선택지 및 매칭 기준.</li>
+<li>환경 미등록·정보 부족·입양 조율 중의 신청 허용 여부와 중복 신청 정책.</li>
+<li>선정 시 분양 상태 변경 시점, 다른 신청자의 미선정 처리 시점.</li>
+<li>인계 취소 가능 단계 및 취소한 신청의 재신청 방식.</li>
+<li>인계 완료 권한, 양측 확인 필요 여부와 관리 정보 인계 완료 기준.</li>
+<li>나의 식물 내 진행 내역 배치, 홈·채팅 목록 구성.</li>
+<li>안부 공유 정보 범위와 이전 보호자의 확인 위치, 30일 상태 확인 포함 여부.</li>
+<li>무료·유상 분양 정책. 가격·결제 기능은 포함하지 않음.</li>
+</ul></aside>
+</main>
+<template id="confirm-cancel">
+  <dialog class="cancel-dialog" aria-labelledby="cancel-title" aria-describedby="cancel-names">
+    <form method="dialog">
+      <h3 id="cancel-title"></h3>
+      <p class="body-copy" id="cancel-names"></p>
+      <div class="actions">
+        <button class="secondary" value="keep" autofocus>신청 유지</button>
+        <button class="cta" value="cancel">신청 취소</button>
+      </div>
+    </form>
+  </dialog>
+</template>
+<script>
+(() => {
+  // interaction.md의 결과 번호 순서. 첫 슬롯만 교체하고 원본 시안은 보존한다.
+  const slot = document.getElementById('S01');
+  const frames = [null, slot.cloneNode(true),
+    ...['S03-01','S04-01','S04-03','S05-01','S09-02','S03-02','S03-04',
+        'S03-05','S03-06','S04-02','S04-04','S04-05','S05-06','S09-03']
+      .map(id => document.getElementById(id))];
+  const find = selector => slot.querySelector(selector);
+  const plants = [...frames[1].querySelectorAll('.card')].map(card => ({
+    name: card.querySelector('h4').textContent,
+    area: card.querySelector('.area').textContent.trim(),
+    health: card.querySelector('.health b').textContent,
+    status: card.querySelector('.badge').textContent,
+    match: card.querySelector('.match [role="img"]').getAttribute('aria-label').replace(/\s/g, ''),
+    photo: [...card.querySelector('.photo').classList].find(name => name !== 'photo')
+  }));
+  let state = 1, selected = null;
+  const applications = [];
+  const canCancel = entry => ['검토 중', '선정'].includes(entry.status);
+  const pending = plant => applications.find(entry => entry.plant === plant && canCancel(entry));
+
+  // 탐색과 상세에서 같은 식물의 가장 최근 신청만 반영한다.
+  function plantBadge(plant) {
+    const latest = applications.find(entry => entry.plant === plant);
+    switch (latest?.status) {
+      case '검토 중': return ['입양 신청 중', 'progress'];
+      case '선정': return ['입양 확정', 'positive'];
+      case '미선정': return ['입양 미선정', 'closed'];
+    }
+    if (plant.status === '입양 조율 중') return ['다른 분과 조율 중', 'caution'];
+    return [plant.status, plant.status === '분양 완료' ? 'closed' : 'positive'];
+  }
+
+  function updateBadges() {
+    slot.querySelectorAll('.badge').forEach((badge, i) => {
+      [badge.textContent, badge.dataset.tone] = plantBadge(plants[i]);
+    });
+  }
+
+  // 예외 시안 검증용. 예: screens.html?mock=S04-04 에서 첫 제출만 실패한다.
+  const mocks = new URLSearchParams(location.search).getAll('mock');
+  function simulate(number) {
+    const index = mocks.indexOf(typeof number === 'string' ? number : frames[number].id);
+    if (index < 0) return false;
+    mocks.splice(index, 1);
+    return true;
+  }
+
+  function showSummary(panel, plant) {
+    const health = panel.querySelector('.plant-health');
+    health.previousSibling.textContent = plant.area + ' · ';
+    health.querySelector('b').textContent = plant.health;
+    health.dataset.tone = {'양호':'positive', '관리 필요':'caution'}[plant.health] || 'unknown';
+  }
+
+  function showPlant(plant) {
+    const tag = find('.panel .tag');
+    if (!tag) return;
+    tag.previousElementSibling.textContent = plant.name;
+    [tag.textContent, tag.dataset.tone] = state === 3 ? [plant.status, 'positive'] : plantBadge(plant);
+    if (state === 8) find('.actions .cta').textContent = tag.textContent;
+    showSummary(tag.parentElement, plant);
+    const photo = find('.tall-photo');
+    if (!photo) return;
+    photo.classList.replace('monstera', plant.photo);
+    photo.firstElementChild.setAttribute('aria-label', plant.name + ' 예시 사진');
+    if (state === 9 && plant.match === '보완필요') {
+      find('.panel[data-tone]').replaceWith(frames[7].querySelector('.panel[data-tone]').cloneNode(true));
+    }
+    if (plant.photo !== 'monstera') {
+      // 몬스테라의 예시 이력과 조건을 다른 식물에 복사하지 않는다.
+      slot.querySelectorAll('.panel:not([data-tone]) .pair span:last-child')
+        .forEach(value => value.textContent = '미확인');
+      const conditions = find('.panel[data-tone] .pair span:last-child');
+      if (conditions) conditions.textContent = '미확인';
+    }
+    const existing = pending(plant);
+    if (existing) {
+      const action = find('.actions .cta');
+      action.disabled = true;
+      action.textContent = '신청 상태 · ' + existing.status;
+    }
+  }
+
+  function showApplications() {
+    find('.frame-meta').textContent = '신청 내역 · 총 ' + applications.length + '건';
+    const templates = {'검토 중':'S05-01', '선정':'S05-02', '미선정':'S05-03', '취소':'S05-04'};
+    const cards = applications.map(({plant, status}, index) => {
+      const card = document.getElementById(templates[status]).querySelector('.application').cloneNode(true);
+      card.querySelector('h3 span').textContent = plant.name;
+      card.querySelector('.listing-status').textContent = plant.status;
+      showSummary(card, plant);
+      const checkbox = card.querySelector('input');
+      if (checkbox) {
+        checkbox.value = index;
+        checkbox.checked = false;
+        checkbox.setAttribute('aria-label', plant.name + ' 신청 취소 선택');
+      }
+      return card;
+    });
+    find('.application').replaceWith(...cards);
+    updateSelection();
+  }
+
+  function checkedEntries() {
+    return [...slot.querySelectorAll('.application input:checked')]
+      .map(box => applications[Number(box.value)]).filter(canCancel);
+  }
+
+  function updateSelection() {
+    const count = checkedEntries().length;
+    const action = find('.actions .cta');
+    action.disabled = !count && applications.some(canCancel);
+    action.textContent = applications.some(canCancel) ? '선택한 신청 취소 (' + count + ')' : '식물 찾기';
+  }
+
+  function confirmCancellation() {
+    if (!applications.some(canCancel)) return explore();
+    const entries = checkedEntries();
+    if (!entries.length || find('dialog')) return;
+    const dialog = document.getElementById('confirm-cancel').content.firstElementChild.cloneNode(true);
+    dialog.querySelector('h3').textContent = '선택한 신청 ' + entries.length + '건을 취소할까요?';
+    dialog.querySelector('p').textContent = entries.map(entry => entry.plant.name).join(', ');
+    const phone = find('.phone');
+    phone.append(dialog);
+    // 네이티브 모달의 포커스와 Esc 동작은 유지하고 보이는 프레임 안에 정렬한다.
+    function positionDialog() {
+      const rect = phone.getBoundingClientRect();
+      const top = Math.max(0, rect.top);
+      const bottom = Math.min(innerHeight, rect.bottom);
+      const half = dialog.offsetHeight / 2 + 12;
+      const center = Math.max(rect.top + half, Math.min(rect.bottom - half, (top + bottom) / 2));
+      dialog.style.left = (rect.left + rect.width / 2) + 'px';
+      dialog.style.top = center + 'px';
+    }
+    dialog.addEventListener('close', () => {
+      window.removeEventListener('resize', positionDialog);
+      window.removeEventListener('scroll', positionDialog);
+      dialog.remove();
+      if (dialog.returnValue !== 'cancel' || state !== 5) return;
+      if (simulate('S05-05')) {
+        find('.cancel-error')?.remove();
+        const error = document.querySelector('#S05-05 .result').cloneNode(true);
+        error.classList.add('feedback','cancel-error');
+        error.setAttribute('role','alert');
+        find('.content').append(error);
+        error.scrollIntoView({block:'nearest'});
+        return;
+      }
+      entries.forEach(entry => entry.status = '취소');
+      render(5);
+    }, {once:true});
+    dialog.showModal();
+    positionDialog();
+    window.addEventListener('resize', positionDialog);
+    window.addEventListener('scroll', positionDialog);
+  }
+
+  function render(next) {
+    state = next;
+    const frame = frames[next];
+    slot.className = frame.className;
+    slot.replaceChildren(...frame.cloneNode(true).children);
+    const phone = find('.phone');
+    if (next === 1) {
+      updateBadges();
+    } else if (next === 5) {
+      showApplications();
+    } else if ([2,3,7,8,9].includes(next)) {
+      showPlant(selected);
+    }
+    if (next === 3) {
+      fields().forEach(field => {
+        field.required = true;
+        if (field.type === 'checkbox') field.checked = false;
+        else field.value = '';
+      });
+    }
+    activateFlow();
+    const heading = find('.heading h2');
+    heading.tabIndex = -1;
+    heading.focus({preventScroll:true});
+    phone.scrollIntoView({block:'start'});
+  }
+
+  function detail() {
+    if (simulate(10)) return render(10);
+    if (selected.status === '분양 완료') return render(9);
+    if (selected.status === '입양 조율 중') return render(8);
+    render(selected.match === '보완필요' ? 7 : 2);
+  }
+
+  // 입력 중에는 필드를 교체하지 않아 커서 위치와 한글 조합을 유지한다.
+  const fields = () => [...slot.querySelectorAll('.check input, .field textarea')];
+  const messages = ['양육 조건을 확인해 주세요', '입양 이유를 작성해 주세요', '관리 계획을 작성해 주세요'];
+  function missingFields() {
+    const missing = [];
+    fields().forEach((field, i) => {
+      const invalid = i === 0 ? !field.checked : !field.value.trim();
+      field.setAttribute('aria-invalid', String(invalid));
+      field.style.borderColor = invalid ? 'var(--error-fg)' : '';
+      if (invalid) missing.push(messages[i]);
+    });
+    return missing;
+  }
+
+  function formState(next, missing = [], editing = false) {
+    state = next;
+    const frame = frames[next];
+    find('.frame-meta').textContent = frame.querySelector('.frame-meta').textContent;
+    const locked = next === 4 || next === 13;
+    fields().forEach(field => field.disabled = locked);
+    find('.back').disabled = next === 4;
+    const action = find('.actions .cta');
+    const example = frame.querySelector('.actions .cta');
+    action.textContent = example.textContent;
+    action.disabled = example.disabled;
+    find('.feedback')?.remove();
+    if (next === 3) return;
+    const feedback = frame.querySelector('.feedback').cloneNode(true);
+    feedback.setAttribute('role', next === 4 ? 'status' : 'alert');
+    if (next === 11 && !(missing.length === 1 && missing[0] === messages[2])) {
+      feedback.replaceChildren(...missing.map(message => {
+        const line = document.createElement('strong');
+        line.textContent = message;
+        return line;
+      }));
+    }
+    find('.content').append(feedback);
+    if (next === 13) showPlant(selected);
+    if (!editing) feedback.scrollIntoView({block:'nearest'});
+  }
+
+  function submit() {
+    if (pending(selected) || state === 4) return;
+    if (selected.status === '분양 완료') return formState(13);
+    const missing = missingFields();
+    if (missing.length) return formState(11, missing);
+    const [check, reason, plan] = fields();
+    const request = {plant:selected, confirmed:check.checked, reason:reason.value, plan:plan.value};
+    formState(4);
+    setTimeout(() => {
+      if (state !== 4) return;
+      if (simulate(13)) selected.status = '분양 완료';
+      if (selected.status === '분양 완료') return formState(13);
+      if (simulate(12)) return formState(12);
+      request.status = simulate('S05-02') ? '선정' : simulate('S05-03') ? '미선정' : '검토 중';
+      applications.unshift(request);
+      render(5);
+    }, 900);
+  }
+
+  slot.addEventListener('input', event => {
+    if (state === 5 && event.target.matches('.application input')) {
+      find('.cancel-error')?.remove();
+      return updateSelection();
+    }
+    if (!event.target.matches('textarea, .check input')) return;
+    if (state === 12) return formState(3);
+    if (state === 11) {
+      const missing = missingFields();
+      formState(missing.length ? 11 : 3, missing, true);
+    }
+  });
+
+  function explore() {
+    selected = null;
+    render(1);
+  }
+  slot.addEventListener('click', event => {
+    const button = event.target.closest('button');
+    if (!button || button.disabled || button.closest('dialog') || state === 4) return;
+    if (button.matches('.card .cta')) {
+      selected = plants[[...slot.querySelectorAll('.card .cta')].indexOf(button)];
+      return detail();
+    }
+    if (button.matches('.back')) {
+      if ([3,11,12,13].includes(state)) return detail();
+      if ([5,14].includes(state)) return render(6);
+      return explore();
+    }
+    if (button.closest('nav')) {
+      if (button.textContent === '탐색' && state !== 1) explore();
+      if (button.textContent === '나의 식물' && ![6,15].includes(state)) render(simulate(15) ? 15 : 6);
+      return;
+    }
+    if ([6,15].includes(state) && button.textContent === '신청 내역') {
+      return render(applications.length ? 5 : 14);
+    }
+    if (state === 15 && button.textContent === '다시 시도') return render(simulate(15) ? 15 : 6);
+    if (!button.matches('.actions .cta')) return;
+    if (state === 10 || state === 13) return detail();
+    if (state === 2 || state === 7) return render(3);
+    if ([3,11,12].includes(state)) return submit();
+    if (state === 5) return confirmCancellation();
+    if (state === 14) explore();
+  });
+  // 전체 보드의 정적 시안 중 책임 입양에 필요한 조작만 허용한다.
+  function activateFlow() {
+    const controls = '.card .cta, .actions .cta, .back, .check, .field';
+    for (const element of slot.querySelectorAll('button, input, textarea, .field, .check')) {
+      const menu = element.closest('nav') && ['탐색','나의 식물'].includes(element.textContent.trim());
+      const history = [6,15].includes(state) && ['신청 내역','다시 시도'].includes(element.textContent.trim());
+      if (element.matches(controls) || element.closest('.field, .check') || menu || history) {
+        element.style.pointerEvents = 'auto';
+      } else {
+        element.inert = true;
+      }
+    }
+  }
+  updateBadges();
+  activateFlow();
+})();
+</script>
+</body>
+</html>
